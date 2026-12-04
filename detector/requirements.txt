@@ -1,0 +1,8 @@
+# Install a CUDA-enabled PyTorch build for the training GPU.
+torch>=2.8,<2.11
+torch-geometric>=2.6.1,<2.9
+pygod>=1.1,<2
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+tqdm>=4.60

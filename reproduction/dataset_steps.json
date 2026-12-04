@@ -1,0 +1,17 @@
+{
+  "books": 1,
+  "enron": 1,
+  "reddit": 1,
+  "facebook": 1,
+  "amazon": 5,
+  "amazon_all": 5,
+  "inj_amazon": 1,
+  "tfinance": 1,
+  "elliptic": 1,
+  "weibo": 1,
+  "cora": 1,
+  "acm": 1,
+  "citeseer": 1,
+  "pubmed": 1,
+  "arc_cs": 1
+}

@@ -1,0 +1,9 @@
+{
+  "date_china": "2026-11-28 04:17",
+  "reason": "The registered Louvain candidate increased the upper uncertainty bound for rare-normal FPR beyond +2 pp in both mechanisms, despite gains in contextual anomaly discrimination.",
+  "candidate": "neighbor",
+  "comparison": "global",
+  "configuration": {"pi": 0.08, "minority": 0.30, "beta": 0.10, "delta": 3.0, "sigma": 1.0, "eta": 0.10},
+  "independent_seeds": [300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319],
+  "rule": "Repeat the original P1 quantitative thresholds with the already implemented one-hop neighbor baseline. No additional retry is registered."
+}

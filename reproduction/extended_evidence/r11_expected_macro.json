@@ -1,0 +1,56 @@
+[
+  {
+    "candidate": "iid8_raw_mean",
+    "metric": "ap",
+    "total": -0.35405165759583196,
+    "grouped_raw": 0.0723737790104222,
+    "grouped_head": -0.42642543660625415,
+    "degree": -0.017831571459962448,
+    "feature": -0.4085938651462917
+  },
+  {
+    "candidate": "iid8_raw_mean",
+    "metric": "auroc",
+    "total": -0.13791901762642894,
+    "grouped_raw": -0.067341680907826,
+    "grouped_head": -0.07057733671860295,
+    "degree": -0.012680037313903795,
+    "feature": -0.05789729940469915
+  },
+  {
+    "candidate": "iid8_raw_mean",
+    "metric": "fixed_opposite_pair_credit",
+    "total": -0.0019311807787664326,
+    "grouped_raw": -0.0010791266044560958,
+    "grouped_head": -0.0008520541743103363,
+    "degree": -8.488397324767621e-05,
+    "feature": -0.0007671702010626603
+  },
+  {
+    "candidate": "antithetic8_raw_mean",
+    "metric": "ap",
+    "total": -0.3534783951377614,
+    "grouped_raw": 0.15484026910200202,
+    "grouped_head": -0.5083186642397636,
+    "degree": -0.018273101335420018,
+    "feature": -0.4900455629043434
+  },
+  {
+    "candidate": "antithetic8_raw_mean",
+    "metric": "auroc",
+    "total": -0.15949707300246332,
+    "grouped_raw": -0.07225711849369906,
+    "grouped_head": -0.08723995450876426,
+    "degree": -0.013318023552868782,
+    "feature": -0.07392193095589548
+  },
+  {
+    "candidate": "antithetic8_raw_mean",
+    "metric": "fixed_opposite_pair_credit",
+    "total": -0.0018887074070079895,
+    "grouped_raw": -0.0008898498115630731,
+    "grouped_head": -0.000998857595444916,
+    "degree": -7.586529621499216e-05,
+    "feature": -0.0009229922992299238
+  }
+]

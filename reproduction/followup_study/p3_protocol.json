@@ -1,0 +1,7 @@
+{
+  "comparators": [
+    "community",
+    "mlp_combined",
+    "gauss_full_combined_residual"
+  ]
+}

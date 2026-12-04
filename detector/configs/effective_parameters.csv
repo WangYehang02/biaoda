@@ -1,0 +1,16 @@
+dataset,display_name,backend,hidden_width,ae_updates,ae_lr,ae_dropout,ae_attribute_weight,ae_weight_decay,ae_gradient_clip,flow_updates,flow_lr,flow_weight_decay,flow_gradient_clip,early_stop_patience,time_sampling,euler_steps,smoothing_alpha,prototype_guidance_weight,score_head,inference_seed
+books,Books,dense,8,300,0.015,0.25,0.75,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.45,0.0,geometry,1729
+enron,Enron,dense,8,300,0.003,0.2,1.0,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.15,0.0,geometry,1729
+reddit,Reddit,dense,32,300,0.003,0.3,1.0,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.3,0.0,geometry,1729
+facebook,Facebook,dense,64,300,0.01,0.3,0.5,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.0,0.0,geometry,1729
+amazon,Amazon (extension),dense,64,300,0.01,0.3,0.8,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,5,0.0,0.0,geometry,1729
+amazon_all,Amazon (all relations),dense,64,300,0.01,0.3,0.8,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,5,0.0,0.0,geometry,1729
+inj_amazon,BOND Amazon,dense,64,300,0.01,0.3,0.5,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.3,0.0,geometry,1729
+tfinance,T-Finance,gram,64,300,0.01,0.3,0.5,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.3,0.0,geometry,1729
+elliptic,Elliptic,gram,64,300,0.01,0.3,0.8,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.3,0.0,geometry,1729
+weibo,Weibo,dense,128,300,0.005,0.1,1.0,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.45,0.0,geometry,1729
+cora,Cora,dense,64,300,0.01,0.3,0.8,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.3,0.0,geometry,1729
+acm,ACM,gram,64,300,0.01,0.3,0.8,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.0,0.0,geometry,1729
+citeseer,CiteSeer,dense,64,300,0.01,0.3,0.8,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.3,0.0,geometry,1729
+pubmed,PubMed,gram,64,300,0.01,0.3,0.8,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.0,0.0,geometry,1729
+arc_cs,ARC Coauthor CS,gram,64,300,0.01,0.3,0.8,0.01,1.0,800,0.0025,0.0,0.5,100,uniform,1,0.0,0.0,geometry,1729

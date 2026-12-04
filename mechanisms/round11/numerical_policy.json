@@ -1,0 +1,65 @@
+{
+  "status": "frozen_before_technical_diagnostics",
+  "created_utc": "2026-12-02T15:49:19.571257+00:00",
+  "effective_policy": {
+    "schema_version": 1,
+    "dtype": "float64",
+    "score_replay_rtol": 2e-12,
+    "score_replay_atol": 2e-12,
+    "tie_rule": "exact represented equality; no epsilon",
+    "tie_block": "minimum zero-based node position",
+    "alias_rule": "effective binary signature only; lexicographic original corners before computed mixed cells",
+    "corner_rule": "strict replay then preserve original dtype and bytes",
+    "square_rule": "transported original scalar within one adjacent double of float(rho)*float(rho)",
+    "inactive_placeholders": {
+      "premix": 0.0,
+      "premix_rank": 0.5,
+      "tie_size": "N",
+      "tie_block": 0
+    },
+    "invariant": "canonical expression replay bitwise equality when eligible; stored discrepancy reported separately",
+    "mixed_cells": [
+      "001",
+      "010",
+      "101",
+      "110"
+    ],
+    "corner_map": {
+      "000": "00",
+      "011": "01",
+      "100": "10",
+      "111": "11"
+    },
+    "new_nn": 0,
+    "new_fits": 0
+  },
+  "scientific_protocol_sha256": "31982be4e4d1b68e1237db6eb00e5f31ff6e8016ebbc84a147a0679985a8f000",
+  "scope": "Two original endpoints and represented-value observations only. No continuum, real-data root search, statistical certificate or outward-rounded arithmetic interval claim.",
+  "arithmetic": [
+    "All raw and geometry values promoted to float64. Preserve original expression order and positive common denominator.",
+    "Original corners retain exact bytes after unchanged rtol=atol=2e-12 replay.",
+    "New non-aliased cells compared bitwise to independent same-environment expression. Same operator signature aliases preserve their chosen source bytes.",
+    "Canonical invariance requires bitwise equality when complete q vectors and feature scalar match on active refinement. Stored/native differences recorded separately without changing any source.",
+    "With f=0 compare complete weak order, not score equality. Diagnostic midrank does not activate score refinement."
+  ],
+  "ties": [
+    "Exact represented equality, including signed zeros as equal under original rank semantics.",
+    "Canonical tie_block is minimum zero-based node position in the equality block.",
+    "Split/merge membership computed from complete group mappings, not changed ordinal labels or changed sizes alone.",
+    "No near-tie epsilon, score rounding, deletion or coefficient perturbation."
+  ],
+  "aliases": [
+    "Raw level is part of effective signature except original reference_fallback which ignores raw.",
+    "Ignore only unused original-branch parameters; active scalars represented by float.hex().",
+    "Priority old corners000,011,100,111, then mixed001,010,101,110.",
+    "Do not merge because outputs or ranks happen to coincide. All original corners retained even if same-signature bytes differ."
+  ],
+  "logical_counts": {
+    "cells_per_cube": 8,
+    "reused_corners_per_cube": 4,
+    "mixed_per_cube": 4,
+    "max_distinct_mixed_arithmetic_per_cube": 4,
+    "max_distinct_mixed_arithmetic_all144": 192
+  },
+  "no_extra_metric_rules": "Core contains no labels/metric code. Functional decomposition helper accepts only precomputed finite values; independent evaluator owns null propagation and metric computations."
+}

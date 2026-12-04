@@ -1,0 +1,16 @@
+dataset,display_name,num_nodes,num_edge_entries,num_features,eligible,positives,resolved_hidden_width,euler_steps,smoothing,attribute_weight,graph_reference
+books,Books,1418,3695,21,1418,28,8,1,0.45,0.75,magnitude
+enron,Enron,13533,176987,18,13533,5,8,1,0.15,1.0,magnitude
+reddit,Reddit,10984,168016,64,10984,366,32,1,0.3,1.0,angular
+facebook,Facebook,1081,55104,576,1081,25,64,1,0.0,0.5,angular
+amazon,Amazon (extension),10224,351216,25,10224,693,64,5,0.0,0.8,magnitude
+amazon_all,Amazon (all relations),11944,8796784,25,8639,821,64,5,0.0,0.8,magnitude
+inj_amazon,BOND Amazon,13752,511042,767,13752,694,64,1,0.3,0.5,angular
+tfinance,T-Finance,39357,42445086,10,39357,1804,64,1,0.3,0.5,magnitude
+elliptic,Elliptic,203769,234355,166,46564,4545,64,1,0.3,0.8,magnitude
+weibo,Weibo,8405,407963,400,8405,347,128,1,0.45,1.0,magnitude
+cora,Cora,2708,11606,1433,2708,150,64,1,0.3,0.8,angular
+acm,ACM,16484,164350,8337,16484,597,64,1,0.0,0.8,angular
+citeseer,CiteSeer,3327,10275,3703,3327,150,64,1,0.3,0.8,angular
+pubmed,PubMed,19717,92849,500,19717,600,64,1,0.0,0.8,angular
+arc_cs,ARC Coauthor CS,18333,186019,6805,18333,600,64,1,0.0,0.8,angular

@@ -1,0 +1,119 @@
+{
+  "status": "frozen_before_technical_diagnostics",
+  "created_utc": "2026-12-02T14:22:30.280499+00:00",
+  "effective_policy": {
+    "schema_version": 1,
+    "dtype": "float64",
+    "max_pair_chunk": 8192,
+    "centering": "translated_first_observation_sequential_sum",
+    "parity_observations": 16,
+    "parity_denominator": 15,
+    "mc_observations": 4,
+    "mc_denominator": 3,
+    "machine_epsilon": 2.220446049250313e-16,
+    "minimum_normal": 2.2250738585072014e-308,
+    "moment_factor": 512.0,
+    "identity_factor": 8.0,
+    "mean_factor": 64.0,
+    "moment_budget": "512*eps*(spread**2 + amplitude*spread + eps*amplitude**2) + 512*tiny",
+    "identity_budget": "8*moment_budget",
+    "mean_budget": "64*eps*amplitude + 64*tiny",
+    "floor_rule": "abs(covariance)<=moment_budget; variance<=moment_budget; no deletion",
+    "source_amplitude": "maximum absolute original selected P/M or four-MC node values",
+    "source_spread": "node:max(ptp(P),ptp(M)); pair:2*max ptp of selected original node observations",
+    "score_replay_rtol": 2e-12,
+    "score_replay_atol": 2e-12,
+    "weight_guard": "original runtime witness within one adjacent double of float(rho)*float(rho)",
+    "statistical_or_interval_certificate": false
+  },
+  "scope": "Descriptive finite-sample floating-point technical gates. Not a population sign certificate, confidence interval or formal interval-arithmetic certificate.",
+  "assumptions": [
+    "IEEE float64 CPU NumPy arithmetic and finite inputs. Nonfinite computations rejected.",
+    "Original raw floats are promoted to float64 before any even/odd or pair arithmetic.",
+    "No epsilon denominator, clipping of covariance, or deletion of small variance. Exact constant translated observations produce zero covariance.",
+    "Source-scale budget explicitly records cases where cancellation prevents trustworthy finite-sample signs. Such cases remain in every output.",
+    "Head expressions and transported scalar witnesses retain R09 replay tolerances. Numerical policy only governs new descriptive moment algebra."
+  ],
+  "schema": {
+    "parity_fields": [
+      "positive_mean",
+      "negative_mean",
+      "even_mean",
+      "odd_mean",
+      "positive_variance",
+      "negative_variance",
+      "even_variance",
+      "odd_variance",
+      "cov_positive_negative",
+      "cov_even_odd",
+      "iid8_plugin",
+      "anti8_plugin",
+      "plugin_difference",
+      "max_abs_observation",
+      "observation_spread",
+      "mean_error_budget",
+      "moment_error_budget",
+      "identity_error_budget",
+      "identity_covariance_residual",
+      "identity_pooled_residual",
+      "identity_positive_residual",
+      "identity_negative_residual",
+      "identity_plugin_residual",
+      "covariance_numerical_floor"
+    ],
+    "cross_fields": [
+      "node_i_cov_positive_negative",
+      "node_j_cov_positive_negative",
+      "cov_positive_i_negative_j",
+      "cov_positive_j_negative_i",
+      "node_i_even_variance",
+      "node_j_even_variance",
+      "cov_even_i_even_j",
+      "node_i_odd_variance",
+      "node_j_odd_variance",
+      "cov_odd_i_odd_j",
+      "cross_covariance_residual",
+      "even_cancellation_residual",
+      "odd_cancellation_residual",
+      "both_nodes_negative_pair_positive",
+      "sign_mismatch_numerical_floor"
+    ],
+    "stages": [
+      "raw",
+      "raw_rank",
+      "oriented",
+      "premix",
+      "refinement_rank",
+      "adaptive",
+      "fixed"
+    ],
+    "replicate_comparisons": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "inactive_stages": "No refinement: refinement_rank is an identity copy of premix, applicable false. Fallback: oriented is raw_rank placeholder; premix/refinement are final fallback placeholders, all three inactive. No extra rank is applied.",
+  "zero_denominator": "JSON null with zero_denominator true; empty fixed-pair universe has null summaries with count0, not an invented value."
+}

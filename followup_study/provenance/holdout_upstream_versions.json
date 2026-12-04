@@ -1,0 +1,108 @@
+{
+  "arc_photo": {
+    "source_url": "https://raw.githubusercontent.com/yixinliu233/ARC/f8be54f37710d8dc6449193b7fbc2260d433df34/dataset/photo.mat",
+    "source_commit": "f8be54f37710d8dc6449193b7fbc2260d433df34",
+    "source_sha256": "561a379de758693f6169e9b3263b9b491e181e18c4c3056a509d05700cda6408",
+    "source_kind": "injected",
+    "source_variant": "Fixed published ARC repository anomaly MAT; no injection regenerated",
+    "label_origin": "MAT Label is the published binary anomaly target, verified exactly equal to str_anomaly_label OR attr_anomaly_label. Original semantic Class is ignored.",
+    "evaluation_mask": "label_0_or_1",
+    "preprocessing": {
+      "edges": "Network nonzero support, binary sorted unique directed pairs as the existing MAT conversion; preserve supplied directions and loops, no reverse edges or self-loops added.",
+      "features": "Attributes dense float32 only, no normalization or feature removal.",
+      "labels": "Label flattened int64, never Class. All nodes eligible."
+    }
+  },
+  "questions": {
+    "source_url": "https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/a431395582e929d88271309716bea4fe24ce6318/data/questions.npz",
+    "source_commit": "a431395582e929d88271309716bea4fe24ce6318",
+    "source_sha256": "757ebd772bab1475c4dd951ca9e364400c6db161656cff9d21780ee874cf3074",
+    "source_kind": "real",
+    "label_origin": "Original Yandex Q user-activity binary target reused by GADBench as minority-class anomaly benchmark; not a human fraud annotation. Preserve publisher 0/1 coding without label-dependent polarity changes.",
+    "evaluation_mask": "label_0_or_1",
+    "preprocessing": {
+      "edges": "Publisher NPZ stores each undirected edge once. Concatenate reverse edges, then sort and deduplicate binary pairs (publisher README requires ToUndirected). No self-loops added.",
+      "features": "Original values cast to float32 only; no normalization, standardization, feature removal, or anomaly injection.",
+      "node_order": "Publisher original order retained, including unlabeled and isolated nodes."
+    }
+  },
+  "tolokers": {
+    "source_url": "https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/a431395582e929d88271309716bea4fe24ce6318/data/tolokers.npz",
+    "source_commit": "a431395582e929d88271309716bea4fe24ce6318",
+    "source_sha256": "dacf3ac94cec53d03cd2adb5255c08b33dee1656c33ca8164a464bd9450a1667",
+    "source_kind": "real",
+    "label_origin": "Original Toloka project-ban annotation; 1 is banned. Not injected, and not an adjudicated universal fraud label.",
+    "evaluation_mask": "label_0_or_1",
+    "preprocessing": {
+      "edges": "Publisher NPZ stores each undirected edge once. Concatenate reverse edges, then sort and deduplicate binary pairs (publisher README requires ToUndirected). No self-loops added.",
+      "features": "Original values cast to float32 only; no normalization, standardization, feature removal, or anomaly injection.",
+      "node_order": "Publisher original order retained, including unlabeled and isolated nodes."
+    }
+  },
+  "flickr": {
+    "source_url": "https://raw.githubusercontent.com/ZhongLIFR/AutoGAD2024/78ad77c5366941d567eb3824901e63cf77e20cbf/ANEMONE/dataset/Flickr.mat",
+    "source_commit": "78ad77c5366941d567eb3824901e63cf77e20cbf",
+    "source_sha256": "cedf474b3d829ba1a5386e86c76c37cd1c09fcd3b9eed718bfcae8b92bbf612b",
+    "source_kind": "injected",
+    "preprocessing": {
+      "features": "Attributes.toarray() then np.float32; no normalization or column removal",
+      "edges": "Network COO nonzero support, source=row destination=column, torch.long, PyG coalesce",
+      "weights": "Network weights discarded exactly as the original ACM conversion",
+      "self_loops": "preserved as present",
+      "direction": "preserved as present; no to_undirected",
+      "node_order": "unchanged MAT row order; no node subset or removal",
+      "labels": "Label.reshape(-1) unchanged dtype; isolated evaluation_only; never Class",
+      "new_anomaly_injection": false,
+      "additional_normalization": false
+    }
+  },
+  "blogcatalog": {
+    "source_url": "https://raw.githubusercontent.com/ZhongLIFR/AutoGAD2024/78ad77c5366941d567eb3824901e63cf77e20cbf/ANEMONE/dataset/BlogCatalog.mat",
+    "source_commit": "78ad77c5366941d567eb3824901e63cf77e20cbf",
+    "source_sha256": "61800276a2e649e3cf5660858c1e997c50dad4569d796d3b8e3d9dae591144a6",
+    "source_kind": "injected",
+    "preprocessing": {
+      "features": "Attributes.toarray() then np.float32; no normalization or column removal",
+      "edges": "Network COO nonzero support, source=row destination=column, torch.long, PyG coalesce",
+      "weights": "Network weights discarded exactly as the original ACM conversion",
+      "self_loops": "preserved as present",
+      "direction": "preserved as present; no to_undirected",
+      "node_order": "unchanged MAT row order; no node subset or removal",
+      "labels": "Label.reshape(-1) unchanged dtype; isolated evaluation_only; never Class",
+      "new_anomaly_injection": false,
+      "additional_normalization": false
+    }
+  },
+  "yelpchi": {
+    "source_url": "https://raw.githubusercontent.com/mala-lab/TAM-master/e82ead0584b9b807d4db56a9ffdf89ff94c74dfa/data/YelpChi.mat",
+    "source_commit": "e82ead0584b9b807d4db56a9ffdf89ff94c74dfa",
+    "source_sha256": "61eae7fd894b54840eb7038d52bbf9e3802704ccd16a74526dd2fff3cbff72ca",
+    "source_kind": "real",
+    "preprocessing": {
+      "features": "Attributes.toarray() then np.float32; no normalization or column removal",
+      "edges": "Network COO nonzero support, source=row destination=column, torch.long, PyG coalesce",
+      "weights": "Network weights discarded exactly as the original ACM conversion",
+      "self_loops": "preserved as present",
+      "direction": "preserved as present; no to_undirected",
+      "node_order": "unchanged MAT row order; no node subset or removal",
+      "labels": "Label.reshape(-1) unchanged dtype; isolated evaluation_only; never Class",
+      "new_anomaly_injection": false,
+      "additional_normalization": false
+    }
+  },
+  "disney": {
+    "source_url": "https://raw.githubusercontent.com/pygod-team/data/9f05bbbbec2ff04cd3783ad1d54591721418c528/disney.pt.zip",
+    "source_commit": "9f05bbbbec2ff04cd3783ad1d54591721418c528",
+    "source_sha256": "761d111a6ec9d545445241fab8a6056333d9f1c65a61a6b72604ce486fffe949",
+    "source_kind": "organic",
+    "label_origin": "PyGOD published anomaly indicator; nonzero mapped to positive.",
+    "evaluation_mask": "All nodes eligible.",
+    "preprocessing": {
+      "features": "Exact array equality to published x.",
+      "edges": "Exact equality to published edge_index, including stored column order, directions, multiplicities and loops.",
+      "labels": "Flatten y, map nonzero to 1, save signed int8."
+    },
+    "upstream_license_url": "https://github.com/pygod-team/data/blob/9f05bbbbec2ff04cd3783ad1d54591721418c528/LICENSE",
+    "verified_matching_archival_arrays": true
+  }
+}

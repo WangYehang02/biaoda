@@ -1,0 +1,104 @@
+{
+  "study": "FMGAD-H P3 supplemental test",
+  "original_p2_decision": "NO-GO",
+  "status_reason": "User requested completing P3 after the original stop. Original decision receipts remain archived.",
+  "release_commit": "withheld in the anonymous protocol copy",
+  "development_graphs": [
+    "books",
+    "cora",
+    "reddit",
+    "amazon"
+  ],
+  "holdout_graphs": [
+    "flickr",
+    "tolokers",
+    "questions"
+  ],
+  "holdout_scope": "Disjoint from P1/P2 development and test cohorts and from the published 15. They are frozen assets from prior projects, so novel to this follow-up and not claimed novel to the lab.",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    42
+  ],
+  "inference_seeds": [
+    1729,
+    2027,
+    6553
+  ],
+  "steps": [
+    1,
+    5,
+    20
+  ],
+  "primary_flow": "combined",
+  "primary_steps": 20,
+  "primary_readout": "geometry_fixed",
+  "comparators": [
+    "community",
+    "mlp_combined",
+    "gauss_full_combined_residual"
+  ],
+  "frozen_gate": {
+    "minimum_delta_points": 0.5,
+    "require_95pct_bootstrap_lower_gt_zero_vs_each_comparator": true,
+    "require_95pct_bootstrap_lower_gt_zero_vs_shuffled_inference": true,
+    "require_nonnegative_q": true,
+    "minimum_positive_graphs": 2
+  },
+  "network": {
+    "width": 128,
+    "updates": 500,
+    "batch_size": 1024,
+    "lr": 0.002,
+    "weight_decay": 0.0001
+  },
+  "arms": [
+    "unconditional",
+    "combined",
+    "hop1",
+    "hop2",
+    "role",
+    "attributes",
+    "combined_residual",
+    "shuffled_train",
+    "leak_positive_control"
+  ],
+  "shuffled_control": "Both no-refit inference permutation and a retrained shuffled arm, permutations within support/query partitions.",
+  "leakage_control": "The deliberate positive control has the target coordinate in a common-width reserved slot and is excluded from all method decisions.",
+  "conditional_distribution_diagnostics": "Support-only K-means cohorts from combined context. On query rows, population-weighted within-cohort sliced W2, covariance relative error and trace retention. Empirical mixed targets are used, not known clean normal targets.",
+  "synthetic": {
+    "seed_start": 510,
+    "seed_count": 10,
+    "settings": [
+      {
+        "eta": 0.0,
+        "beta": 0.1
+      },
+      {
+        "eta": 0.1,
+        "beta": 0.1
+      },
+      {
+        "eta": 0.25,
+        "beta": 0.1
+      },
+      {
+        "eta": 0.45,
+        "beta": 0.1
+      },
+      {
+        "eta": 0.25,
+        "beta": 0.4
+      }
+    ],
+    "updates": 300,
+    "mechanisms": [
+      "sbm",
+      "degree_corrected"
+    ],
+    "readout": "squared latent residual; also compare with clean simulation centers after fitting",
+    "cohort": "Fresh seeds relative to prior synthetic batches"
+  }
+}

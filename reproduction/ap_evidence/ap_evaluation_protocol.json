@@ -1,0 +1,18 @@
+{
+  "status": "fixed_before_reading_evaluation_labels_for_new_ap_intervals",
+  "objective": "Apply the score-interval AP corollary to all previously archived A2 final-score perturbations as a retrospective certificate check.",
+  "data_role": "Six previously evaluated development graph versions. This audit is not independent external evidence, a detector fit, or a selection test.",
+  "graphs": ["amazon", "books", "citeseer", "cora", "facebook", "pubmed"],
+  "seeds": [0, 1, 42],
+  "cases": ["interpolate-0.0001", "interpolate-0.001", "interpolate-0.01", "interpolate-0.1", "flow1", "flow5", "flow20"],
+  "modes": ["decoder", "observed_q"],
+  "variants": ["stored_basic", "tie_aware_replay"],
+  "expected_rows": 504,
+  "layer": "o (final geometric score)",
+  "archived_numerical_slack": 0.0000001,
+  "interval_recipe": "Take baseline final score plus/minus its existing radius, add the fixed historical final-score numerical slack to the radius, and round lower and upper endpoints outward by one representable step. Do not use the observed final error to tighten these bounds.",
+  "audit_order": "Before reading any evaluation label array, bind every input, validate the complete graph/seed/case/mode grid, validate allowed score/radius fields and numerical enclosure including all graph nodes, and independently recover tie-aware radii using the archived ranking helper and recorded head.",
+  "evaluation_mask": "Use archived eligible binary evaluation labels, masking labels below zero only after node-score intervals have been built. Check every label digest against real_graph_manifest.json.",
+  "evaluation_checks": "For each row, AP from independently sorted score thresholds via scikit-learn must lie in the constructed interval. Recompute the previous AUROC delta from the same eligible score vectors and match the recorded A2 final-layer values.",
+  "reporting": "Retain every row. Report median absolute AP change, median worst-case absolute AP change cap, median interval width and maximum enclosure excess by perturbation/mode/variant. Median across 18 graph-checkpoint groups is descriptive. No new confidence interval or threshold selection. Emphasize decoder and observed-q diagnostics separately."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "spectral_projections": {
+    "gaussian_spectra.csv": {
+      "source_sha256": "3eadd0090f85a5e593eed7f0a61387565a938ae2b63e07c2335761d288726269",
+      "export_sha256": "3b2c78feea2ac2b2934cb8fefd7286af51108f6d370b31289db4cac2259fceac",
+      "rows": 400,
+      "columns": [
+        "steps",
+        "eigenvalue",
+        "oracle",
+        "mlp"
+      ],
+      "eigenvalue_floor": 0.0
+    },
+    "graph_gaussian_surrogates.csv": {
+      "source_sha256": "de1cb2452bc1bb0f8b305a933db10236ac68250ae9f9a10459a0cd93c3a6e30a",
+      "export_sha256": "7395ae3406056563c6dba0a7b47aa007986c998821e4e85d16342c0ab052a99c",
+      "rows": 6888,
+      "columns": [
+        "steps",
+        "eigenvalue",
+        "oracle"
+      ],
+      "eigenvalue_floor": 1e-10
+    }
+  },
+  "synthetic_witness_sha256": "7e4f8e35f41d35a3cabf8f1a3366d2f02e77b93c7b8fedf3ee9c920259d5b5fc",
+  "smoothing_source_sha256": "6a180379aca849170d2923f9c994d183fb016e59a87794bd7d3fc71c2a1e074b",
+  "fixed_head_source_sha256": "9f3ea1436558b7e50922c3ae0ca877ae9d3b7878ee27f6a9cc287f134eceab98",
+  "scientific_author_audit_sha256": "c859cfc3654ab3a2a6df1831f4d35092e45d41921aac24b9c267786683c6cd06",
+  "fixtures_coordinate_origin": "synthetic only",
+  "smoothing_signed_witnesses": 192,
+  "fixed_head_paired_witnesses": 240,
+  "notes": "Source outputs recorded in the author workspace. Portable checks reimplement the formulas without loading those sources."
+}

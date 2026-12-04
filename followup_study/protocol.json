@@ -1,0 +1,125 @@
+{
+  "study": "FMGAD-H graph-context follow-up",
+  "release_commit": "withheld in the anonymous protocol copy",
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    42
+  ],
+  "inference_seeds": [
+    1729,
+    2027,
+    6553
+  ],
+  "real_development_graphs": [
+    "books",
+    "cora",
+    "reddit",
+    "facebook",
+    "elliptic",
+    "amazon"
+  ],
+  "real_held_out_graphs": [
+    "disney",
+    "blogcatalog",
+    "arc_photo",
+    "yelpchi"
+  ],
+  "statistical_units": {
+    "synthetic": "graph generation seed",
+    "fixed_graph": "matched AE seed with inference seeds averaged",
+    "real_macro": "graph bootstrap with shared seed draws"
+  },
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 49817,
+  "metrics_primary": [
+    "AUROC",
+    "AP"
+  ],
+  "metrics_secondary": [
+    "trapezoidal PR-AUC",
+    "rare normal FPR",
+    "reference moments",
+    "rank stability",
+    "runtime"
+  ],
+  "P1_pilot_seeds": [
+    40,
+    41
+  ],
+  "P1_formal_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "P1_boundary_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229
+  ],
+  "P1_gate": {
+    "mechanisms": [
+      "sbm",
+      "degree_corrected"
+    ],
+    "candidate": "community",
+    "primary_metric": "context_mismatch_auroc",
+    "min_gain_pp": 3.0,
+    "ci_lower_gt_pp": 0.0,
+    "rare_fpr_upper_delta_pp": 2.0,
+    "fpr_threshold": "95th percentile of common normal query scores as evaluation diagnostic; secondary FPR uses unlabeled support percentile"
+  },
+  "P2_gate": {
+    "complex_candidate": "strongest Gaussian family selected on development only",
+    "simple_comparator": "strongest simple family selected on development only",
+    "formal_layer": "geometry_fixed",
+    "min_gain_pp": 0.5,
+    "ci_lower_gt_pp": 0.0,
+    "require_nonnegative_q_macro_in_passing_metric": true,
+    "require_positive_effect_on_at_least_half_graphs": true
+  },
+  "P3_gate": {
+    "run_only_after_P2": true,
+    "min_gain_pp": 0.5,
+    "ci_lower_gt_pp": 0.0,
+    "require_correct_vs_shuffled": true
+  },
+  "head": "graph branch and all decision/weight parameters anchored by the paired global baseline on each graph/seed, with q and s and original adaptive head reported separately",
+  "graph_holdout_scope": "Outside the published 15 and excluded from this follow-up's selection. Local benchmark assets were prepared in earlier projects. No claim of previously unseen-by-project graphs."
+}

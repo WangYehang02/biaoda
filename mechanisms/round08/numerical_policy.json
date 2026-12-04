@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "locked_after_fixed_synthetic_QA",
+  "purpose": "Technical accept/reject checks for fixed R08 arithmetic; never modifies projection, chooses an arm, or changes a scientific threshold.",
+  "gradient_dtype": "torch.float32",
+  "dot_projection_norm_dtype": "torch.float64",
+  "endpoint_loss_dtype": "torch.float64",
+  "float32_relative_factor": 32,
+  "float64_reduction_factor": 64,
+  "reduction_operation_padding": 64,
+  "absolute_ftz_factor": 8,
+  "formula": "rel=32*2^-24+64*(2*(numel+64)*2^-53); abs=8*sqrt(numel)*float32_min_normal. Feasibility tolerance=norm(u)*(rel*max(norm(gR),norm(P),norm(M))+abs); norm-match tolerance=rel*max(norm(P),norm(M))+abs; nonexpansion tolerance=rel*norm(gR)+abs. s-excess tolerance=nonexpansion_tolerance/norm(gR), or 0 for norm(gR)=0.",
+  "rationale": "Float32 writeback has first-order normwise relative error and an absolute underflow/FTZ term. Generous fixed constants cover several writebacks and float64 reduction/projection operations. 2*k*u64 upper-bounds gamma_k for k*u64<0.25. These are engineering numerical tolerances, not a formal interval certificate. They are fixed before any actual model result.",
+  "branch": "Use computed float64 dot<0 and norm(u)^2!=0, no epsilon; record estimated sign-roundoff ambiguity separately. Nearzero floating branch does not certify exact-real conflict classification.",
+  "zero_rules": "u=0 or dot>=0: P and M exact clones, s=1. gR=0: same. No clamp on s, P or M. Failed gate raises with full diagnostics.",
+  "finite_inputs_required": true,
+  "numerical_scope": "Input float32 values must survive conversion to float64. The absolute term accounts for output underflow/FTZ, not arbitrary input DAZ corruption. Nonfinite input/output is rejected. No claims of actual Adam descent or bitwise norm equality.",
+  "lock_rule": "Lock status only after independent fixed synthetic CPU and actual-GPU QA; retain the draft and all failed receipts. Never tune after observing actual G0 or AP."
+}

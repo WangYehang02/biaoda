@@ -1,0 +1,10 @@
+{
+  "ae": {"width": 32, "lr": 0.01, "updates": 160, "dropout": 0.2, "alpha": 0.8, "smoothing": 0.25},
+  "by_graph": {},
+  "support_split_seed": 73641,
+  "support_fraction": 0.58,
+  "fit_scope": "Induced graph of support nodes only. References use only visible support attributes, no query attributes. Graph topology and decoder readouts can access all nodes.",
+  "decoder": "Released GraphAE, exact Gram implementation of its all-pairs reconstruction",
+  "context_sha_version": "support-only-v1",
+  "model_selection": "Mean of development AUROC and AP in geometry_fixed; tie broken by simpler model then name"
+}
