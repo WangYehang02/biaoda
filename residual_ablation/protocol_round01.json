@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "created_beijing": "2026-12-02T14:16:54.109087+08:00",
+  "objective": "检验标准化冗余、补邻后度门控与GCN后残差信息限制，并在保留几何极性机制下改进图异常检测。",
+  "status": "pre_results_frozen",
+  "source_commit": "1d160b25374e5162211570cc6a5f6f7a2d018ee6",
+  "baseline_policy": "发布H-only是现有保留基线；所有候选首先与同预算hidden和joint_full比较，不能把短预算重训与发布模型混为相同训练条件。原始头完整保留。已有a59eea3封存的原执行代码与1d160一致，区别及新增文件由archive审计记录。",
+  "diagnostic_graphs": [
+    "books",
+    "elliptic",
+    "cora",
+    "reddit",
+    "amazon",
+    "facebook"
+  ],
+  "development_graphs": [
+    "books",
+    "elliptic",
+    "cora",
+    "reddit",
+    "amazon",
+    "facebook"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    42
+  ],
+  "screening_seeds": [
+    0,
+    1,
+    2
+  ],
+  "confirmation_seeds": [
+    3,
+    42
+  ],
+  "data_role": "以上均是已使用过的开发图；种子3/42只检验新训练随机性，不是独立图测试。历史留出与外部UGR图不用于本轮选参，也不再称未见数据。",
+  "arms": [
+    "hidden",
+    "joint_full",
+    "duplicate_h",
+    "raw_degree",
+    "pregraph",
+    "innovation"
+  ],
+  "updates": 600,
+  "batch_size": 2048,
+  "optimizer": "Adam lr0.0025 StepLR100 gamma0.5 gradient_clip0.5; matched legacy residual study; record H-loss scale",
+  "inference_noise_seeds": [
+    1729,
+    2027
+  ],
+  "euler_steps": "1,published,20",
+  "primary_readout": "published step, adaptive original geometry head",
+  "secondary_readouts": [
+    "same original H-only frozen geometry head",
+    "q",
+    "raw",
+    "steps1/20"
+  ],
+  "primary_metric": "graph-equal macro AP paired pp; then AUROC; report each graph/seed and no single graph cherry-picking",
+  "promotion_rule": {
+    "macro_ap_gain_pp": 0.5,
+    "paired_95ci_lower_gt": 0,
+    "maximum_macro_auroc_drop_pp": 0.2,
+    "minimum_positive_graphs": 3,
+    "leave_largest_gain_graph_out_ap_positive": true,
+    "comparison": "versus matched hidden; published baseline also reported and required for eventual deployment"
+  },
+  "selection_rule": "Round01固定六臂无扫参。3开发种子筛选，2新增训练种子复核。全部阴性和失败保留。按图与配对种子bootstrap报告开发不确定性，不把反复优化的开发区间当独立确证。新增路线需版本化新协议并先锁定再运行。",
+  "candidate_parameters": {
+    "raw_degree": "same augmented local residual; original indegree gate",
+    "pregraph": "fixed Gaussian random projection seed60202 of raw X to H width; real-edge local residual; coordinate standardization; no trained extra network",
+    "innovation": "subtract H-predictable linear component by fixed label-free ridge1e-3; standardize remaining block"
+  },
+  "label_policy": "GPU构造/训练/选择checkpoint不读标签；评价单独CPU脚本读取核验标签。极性不允许按标签翻转。任何未知label=-1排除指标但保留输入。",
+  "diagnostic_parameters": {
+    "projection_seed": 271828,
+    "maximum_layer_probe_width": 64,
+    "scope": "same actual augmented final-H neighborhood across layers; probe scores descriptive, no causal anomaly loss estimate"
+  }
+}

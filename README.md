@@ -32,6 +32,7 @@ The first command verifies the graph and registered implementation on CPU. Fitti
 ## Research code
 
 - [Reference and residual experiments](study/) implement finite-step sampling, centroid substitution, moment diagnostics, and shared-gradient comparisons.
+- [Matched residual ablation](residual_ablation/README.md) defines the six R01 arms, same-budget training, frozen-head checks, and separate label-based evaluation.
 - [Spectral, ranking and graph-reference experiments](contribution/README.md) cover the Gaussian oracle, fitted MLP calibration, frozen-checkpoint probes, and the uncertainty-aware graph reference.
 - [Context experiments](followup_study/) contain the P0–P3 protocols, synthetic studies, conditional flow, and real-graph training and evaluation.
 - [Frozen-model readouts](frozen_readout/) compare direct denoising scores from registered P3 models. Run `python frozen_readout/check_readout.py` for the synthetic posterior and variance checks.

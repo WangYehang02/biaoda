@@ -1,0 +1,18 @@
+{
+  "purpose": "Technical repair before candidate fits or label evaluation; fixed scientific arms and parameters unchanged",
+  "created_beijing": "2026-12-02T14:31:39.961636+08:00",
+  "parent_protocol_sha256": "898b8d08a9b4f03e5b3c651140deb810d7bdcb5ebe4818189466c4679af8d435",
+  "observed_issue": "Repeated CUDA GCN reductions change floating-point H and virtual-neighbor tie decisions, sometimes strongly changing normalized R. Instrumentation must observe the same build used by setup.",
+  "repair": "Wrap construct and capture the existing second _build_z in prepare_fixed_coordinates. No additional encoder call, no tolerance relaxation, no changed deterministic-algorithm setting. Strict H and normalized joint equality retained.",
+  "negative_control": "When original and augmented degree are equal for all nodes, raw_degree reuses the original target exactly; duplicate_h is exactly [H,H].",
+  "baseline_clarification": "Retain true archived scores with receipt hash as archived_published. Published weights under shared joint-width inference noise are separately named published_paired_noise. Fixed geometry head uses the original archived head, while adaptive heads remain unchanged.",
+  "labels_read_during_amendment": false,
+  "candidate_fits_before_amendment": 0,
+  "evidence": [
+    "probe_books_capture_01.json",
+    "probe_cora_capture_01.json",
+    "probe_books_samepass_01/receipt.json",
+    "probe_cora_samepass_01/receipt.json"
+  ],
+  "geometry_fix": "Extension runner must pass original release_leaky/external/geometry. Cora exact archived reference recovered from existing authenticated geometry file, not from labels or altered tolerances."
+}
